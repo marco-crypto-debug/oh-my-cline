@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/marco-crypto-debug/oh-my-cline/references/config.schema.json",
+  "title": "Oh My Cline Configuration",
+  "description": "Optional project or user configuration for oh-my-cline (.cline/oh-my-cline.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "defaultMode": {
+      "type": "string",
+      "enum": ["sisyphus", "ultrawork", "ulw-loop", "ralph-loop", "prometheus", "atlas"],
+      "default": "sisyphus"
+    },
+    "maxParallelTeammates": { "type": "integer", "minimum": 1, "maximum": 8, "default": 4 },
+    "maxIterations": { "type": "integer", "minimum": 1, "maximum": 100, "default": 25 },
+    "promiseTag": { "type": "string", "minLength": 1, "default": "DONE" },
+    "oracleEscalationThreshold": { "type": "integer", "minimum": 1, "maximum": 5, "default": 2 },
+    "verifyCommands": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "requireUxVerifier": { "type": "boolean", "default": true },
+    "requireMomusReview": { "type": "boolean", "default": false },
+    "disabledGuards": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["todo-enforcer", "type-suppression-check", "empty-catch-check", "comment-slop-check", "ux-verifier-gate"]
+      },
+      "default": []
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": { "type": "boolean", "default": true },
+          "extraInstructions": { "type": "string" }
+        }
+      }
+    }
+  }
+}

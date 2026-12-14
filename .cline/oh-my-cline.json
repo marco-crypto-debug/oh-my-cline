@@ -1,0 +1,11 @@
+{
+  "$schema": "../references/config.schema.json",
+  "defaultMode": "sisyphus",
+  "maxParallelTeammates": 4,
+  "maxIterations": 25,
+  "promiseTag": "DONE",
+  "oracleEscalationThreshold": 2,
+  "requireUxVerifier": true,
+  "requireMomusReview": false,
+  "disabledGuards": []
+}
